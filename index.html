@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои финансы — учёт доходов и расходов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1 class="logo">Мои финансы</h1>
+  <span class="period" id="period-label"></span>
+</header>
+
+<main class="layout">
+
+  <!-- Левая колонка: баланс + форма -->
+  <section class="col-left">
+
+    <div class="panel balance-panel">
+      <span class="panel-label">Баланс</span>
+      <p class="balance" id="balance">0 ₽</p>
+      <div class="ledger-line">
+        <span class="inflow" id="month-income">+0 ₽</span>
+        <span class="ledger-caption">за этот месяц</span>
+        <span class="outflow" id="month-expense">−0 ₽</span>
+      </div>
+    </div>
+
+    <form class="panel entry-form" id="entry-form" autocomplete="off">
+      <span class="panel-label">Новая операция</span>
+
+      <div class="type-toggle" role="group" aria-label="Тип операции">
+        <button type="button" class="type-btn type-expense is-active" data-type="expense">Расход</button>
+        <button type="button" class="type-btn type-income" data-type="income">Доход</button>
+      </div>
+
+      <label class="field">
+        <span>Сумма, ₽</span>
+        <input type="number" id="amount" min="0.01" step="0.01" placeholder="0" required inputmode="decimal">
+      </label>
+
+      <label class="field">
+        <span>Категория</span>
+        <select id="category"></select>
+      </label>
+
+      <label class="field">
+        <span>Дата</span>
+        <input type="date" id="date" required>
+      </label>
+
+      <label class="field">
+        <span>Заметка <em>— необязательно</em></span>
+        <input type="text" id="note" maxlength="60" placeholder="Например: продукты на неделю">
+      </label>
+
+      <button type="submit" class="submit-btn" id="submit-btn">Добавить расход</button>
+    </form>
+
+  </section>
+
+  <!-- Правая колонка: аналитика -->
+  <section class="col-right">
+
+    <div class="panel">
+      <span class="panel-label">Доходы и расходы, 6 месяцев</span>
+      <div class="chart-months" id="chart-months"></div>
+    </div>
+
+    <div class="panel">
+      <span class="panel-label">Расходы по категориям <span id="donut-period"></span></span>
+      <div class="donut-wrap" id="donut-wrap">
+        <div class="donut-empty" id="donut-empty">Пока нет расходов за этот месяц</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- История -->
+  <section class="panel history-panel">
+    <div class="history-head">
+      <span class="panel-label">История операций</span>
+      <button type="button" class="ghost-btn" id="clear-btn" hidden>Очистить всё</button>
+    </div>
+    <div id="history"></div>
+    <div class="empty-state" id="empty-state" hidden>
+      <p>Записей пока нет. Добавьте первую операцию — или посмотрите, как выглядит аналитика, на примере.</p>
+      <button type="button" class="ghost-btn" id="demo-btn">Загрузить пример данных</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
